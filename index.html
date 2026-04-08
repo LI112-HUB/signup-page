@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>少儿活动报名</title>
+  <meta name="description" content="少儿活动报名信息登记表" />
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --primary:#4f46e5;
+      --primary-2:#06b6d4;
+      --danger:#dc2626;
+      --ok:#065f46;
+      --ok-bg:#ecfdf5;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+      background:linear-gradient(180deg,#eef2ff 0%, var(--bg) 100%);
+      color:var(--text);
+    }
+    .hero{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      padding:28px 18px 88px;
+    }
+    .hero-inner{
+      max-width:920px;
+      margin:0 auto;
+    }
+    .badge{
+      display:inline-block;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.24);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      margin-bottom:12px;
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size:32px;
+      line-height:1.2;
+    }
+    .hero p{
+      margin:0;
+      line-height:1.8;
+      opacity:.96;
+      max-width:720px;
+    }
+    .wrap{
+      max-width:920px;
+      margin:-54px auto 32px;
+      padding:0 14px;
+    }
+    .panel{
+      background:var(--card);
+      border-radius:24px;
+      box-shadow:0 18px 60px rgba(31,41,55,.12);
+      overflow:hidden;
+      border:1px solid rgba(229,231,235,.8);
+    }
+    .topbar{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      padding:16px 18px;
+      border-bottom:1px solid var(--line);
+      background:#fcfcff;
+    }
+    .topbar .hint{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+    form{
+      padding:22px 18px 24px;
+    }
+    .section{
+      margin-bottom:26px;
+      padding-bottom:18px;
+      border-bottom:1px solid var(--line);
+    }
+    .section:last-of-type{
+      margin-bottom:18px;
+      border-bottom:none;
+      padding-bottom:0;
+    }
+    .section h2{
+      font-size:20px;
+      margin:0 0 16px;
+    }
+    .section-desc{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+      margin:-6px 0 14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .field{min-width:0}
+    .full{grid-column:1 / -1}
+    label{
+      display:block;
+      font-size:14px;
+      font-weight:700;
+      margin:0 0 7px;
+    }
+    .required::after{
+      content:" *";
+      color:var(--danger);
+    }
+    input, select, textarea{
+      width:100%;
+      border:1px solid #d6dbe5;
+      background:#fff;
+      border-radius:14px;
+      padding:13px 14px;
+      font-size:15px;
+      color:var(--text);
+      outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+    textarea{
+      min-height:110px;
+      resize:vertical;
+      line-height:1.8;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 4px rgba(79,70,229,.10);
+    }
+    .helper{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+    .error{
+      display:none;
+      margin-top:6px;
+      color:var(--danger);
+      font-size:12px;
+    }
+    .consent-box{
+      background:#f9fafb;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      line-height:1.85;
+      font-size:14px;
+      color:#374151;
+      max-height:260px;
+      overflow:auto;
+    }
+    .agree-row{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      margin-top:14px;
+    }
+    .agree-row input{
+      width:18px;
+      height:18px;
+      margin-top:2px;
+      flex:0 0 18px;
+    }
+    .agree-row label{
+      font-weight:500;
+      margin:0;
+      line-height:1.8;
+      font-size:14px;
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      border:none;
+      border-radius:16px;
+      padding:14px 20px;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:transform .04s ease, opacity .2s ease, background .2s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+      min-width:180px;
+    }
+    .btn-primary:hover{background:#4338ca}
+    .btn-secondary{
+      background:#eef2ff;
+      color:#3730a3;
+    }
+    .notice{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+    }
+    .success{
+      display:none;
+      margin-top:16px;
+      border:1px solid #a7f3d0;
+      background:var(--ok-bg);
+      color:var(--ok);
+      border-radius:16px;
+      padding:14px 16px;
+      line-height:1.8;
+      font-size:14px;
+    }
+    .footer{
+      padding:0 18px 18px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.8;
+    }
+    .code{
+      background:#111827;
+      color:#f9fafb;
+      border-radius:10px;
+      padding:2px 8px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      font-size:12px;
+    }
+    @media (max-width:720px){
+      .hero{padding:24px 16px 80px}
+      .hero h1{font-size:28px}
+      .grid{grid-template-columns:1fr}
+      .wrap{margin:-48px auto 24px}
+      .panel{border-radius:20px}
+      .topbar{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">扫码报名入口</div>
+      <h1>少儿活动报名信息登记表</h1>
+      <p>请监护人填写孩子及联系方式信息，并在提交前阅读知情同意书。页面适配手机访问，适合放到自己的网站后通过二维码进行报名。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="topbar">
+        <div><strong>填写说明</strong></div>
+        <div class="hint">提交前请确认手机号、邮箱以及孩子基本信息准确无误。</div>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <div class="section">
+          <h2>一、家长信息</h2>
+          <div class="section-desc">用于报名确认、通知联系及后续服务沟通。</div>
+          <div class="grid">
+            <div class="field">
+              <label class="required" for="parentName">家长姓名</label>
+              <input id="parentName" name="parentName" type="text" placeholder="请输入家长姓名" maxlength="30" required />
+              <div class="error" id="err-parentName">请填写家长姓名</div>
+            </div>
+
+            <div class="field">
+              <label class="required" for="phone">联系电话</label>
+              <input id="phone" name="phone" type="tel" placeholder="请输入手机号" inputmode="numeric" required />
+              <div class="helper">建议填写常用手机号，便于接收通知。</div>
+              <div class="error" id="err-phone">请输入正确的手机号</div>
+            </div>
+
+            <div class="field full">
+              <label class="required" for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" placeholder="请输入电子邮箱" required />
+              <div class="error" id="err-email">请输入正确的邮箱地址</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>二、孩子信息</h2>
+          <div class="section-desc">用于报名审核、分组安排及基础健康信息参考。</div>
+          <div class="grid">
+            <div class="field">
+              <label class="required" for="childName">孩子姓名</label>
+              <input id="childName" name="childName" type="text" placeholder="请输入孩子姓名" maxlength="30" required />
+              <div class="error" id="err-childName">请填写孩子姓名</div>
+            </div>
+
+            <div class="field">
+              <label class="required" for="gender">孩子性别</label>
+              <select id="gender" name="gender" required>
+                <option value="">请选择</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+                <option value="其他">其他</option>
+              </select>
+              <div class="error" id="err-gender">请选择孩子性别</div>
+            </div>
+
+            <div class="field">
+              <label class="required" for="age">年龄</label>
+              <input id="age" name="age" type="number" min="0" max="18" step="1" placeholder="请输入年龄" required />
+              <div class="error" id="err-age">请输入 0 到 18 之间的年龄</div>
+            </div>
+
+            <div class="field">
+              <label class="required" for="height">身高（cm）</label>
+              <input id="height" name="height" type="number" min="30" max="250" step="0.1" placeholder="请输入身高" required />
+              <div class="error" id="err-height">请输入合理的身高数值</div>
+            </div>
+
+            <div class="field">
+              <label class="required" for="weight">体重（kg）</label>
+              <input id="weight" name="weight" type="number" min="1" max="200" step="0.1" placeholder="请输入体重" required />
+              <div class="error" id="err-weight">请输入合理的体重数值</div>
+            </div>
+
+            <div class="field">
+              <label for="remark">备注（选填）</label>
+              <textarea id="remark" name="remark" placeholder="如有过敏史、特殊情况或其他说明，可填写在这里"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>三、知情同意书</h2>
+          <div class="consent-box">
+            本人作为未成年报名者的法定监护人，确认已认真阅读并理解本次报名相关说明、服务内容、活动安排及注意事项。<br><br>
+            本人承诺所填写的家长及孩子信息真实、准确、完整，并同意主办方在报名审核、活动通知、服务联系、安全管理及必要的后续沟通范围内使用上述信息。<br><br>
+            本人已知悉，在活动或服务开展过程中，主办方将采取合理措施保障参与者安全；对于因不可抗力、个人身体状况、未如实申报信息或未遵守相关规则所导致的风险与后果，将依据实际情况依法依规处理。<br><br>
+            本人同意主办方通过电话、短信、电子邮件等方式与本人联系，用于报名确认、服务通知及相关安排。<br><br>
+            本人勾选同意并提交本表单，即视为已作出真实、明确、有效的知情同意。
+          </div>
+
+          <div class="agree-row">
+            <input id="consent" name="consent" type="checkbox" required />
+            <label for="consent">我已阅读并同意上述《知情同意书》，并确认所填写信息真实有效。</label>
+          </div>
+          <div class="error" id="err-consent">请先勾选同意知情同意书</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">提交报名</button>
+          <button class="btn btn-secondary" type="button" id="saveDraftBtn">暂存到本机</button>
+        </div>
+
+        <div class="notice">
+          当前版本为自建网页单文件版。你把它上传到网站后，二维码只要指向这个网页地址，家长扫码就能看到这个界面。<br>
+          如需真正保存到服务器，把下方脚本里的接口地址 <span class="code">API_ENDPOINT</span> 改成你自己的后端地址即可。
+        </div>
+
+        <div class="success" id="successBox"></div>
+      </form>
+
+      <div class="footer">
+        建议部署方式：自有网站、云服务器、静态托管页面，或任何支持公开访问 HTML 文件的空间。
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_ENDPOINT = "";
+
+    const form = document.getElementById("signupForm");
+    const successBox = document.getElementById("successBox");
+    const saveDraftBtn = document.getElementById("saveDraftBtn");
+
+    const fields = {
+      parentName: document.getElementById("parentName"),
+      phone: document.getElementById("phone"),
+      email: document.getElementById("email"),
+      childName: document.getElementById("childName"),
+      gender: document.getElementById("gender"),
+      age: document.getElementById("age"),
+      height: document.getElementById("height"),
+      weight: document.getElementById("weight"),
+      remark: document.getElementById("remark"),
+      consent: document.getElementById("consent")
+    };
+
+    const errors = {
+      parentName: document.getElementById("err-parentName"),
+      phone: document.getElementById("err-phone"),
+      email: document.getElementById("err-email"),
+      childName: document.getElementById("err-childName"),
+      gender: document.getElementById("err-gender"),
+      age: document.getElementById("err-age"),
+      height: document.getElementById("err-height"),
+      weight: document.getElementById("err-weight"),
+      consent: document.getElementById("err-consent")
+    };
+
+    function showError(name, visible){
+      if (!errors[name]) return;
+      errors[name].style.display = visible ? "block" : "none";
+    }
+
+    function validate(){
+      let ok = true;
+      const phoneReg = /^1\d{10}$/;
+      const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const parentName = fields.parentName.value.trim();
+      const childName = fields.childName.value.trim();
+      const phone = fields.phone.value.trim();
+      const email = fields.email.value.trim();
+      const gender = fields.gender.value;
+      const age = Number(fields.age.value);
+      const height = Number(fields.height.value);
+      const weight = Number(fields.weight.value);
+      const consent = fields.consent.checked;
+
+      const checks = {
+        parentName: parentName.length > 0,
+        childName: childName.length > 0,
+        phone: phoneReg.test(phone),
+        email: emailReg.test(email),
+        gender: gender !== "",
+        age: Number.isFinite(age) && age >= 0 && age <= 18,
+        height: Number.isFinite(height) && height >= 30 && height <= 250,
+        weight: Number.isFinite(weight) && weight >= 1 && weight <= 200,
+        consent: consent
+      };
+
+      Object.keys(checks).forEach((key) => {
+        const pass = checks[key];
+        showError(key, !pass);
+        if (!pass) ok = false;
+      });
+
+      return ok;
+    }
+
+    function getPayload(){
+      return {
+        parentName: fields.parentName.value.trim(),
+        phone: fields.phone.value.trim(),
+        email: fields.email.value.trim(),
+        childName: fields.childName.value.trim(),
+        gender: fields.gender.value,
+        age: Number(fields.age.value),
+        height: Number(fields.height.value),
+        weight: Number(fields.weight.value),
+        remark: fields.remark.value.trim(),
+        consent: fields.consent.checked,
+        submittedAt: new Date().toISOString()
+      };
+    }
+
+    function saveDraft(){
+      const payload = {
+        parentName: fields.parentName.value,
+        phone: fields.phone.value,
+        email: fields.email.value,
+        childName: fields.childName.value,
+        gender: fields.gender.value,
+        age: fields.age.value,
+        height: fields.height.value,
+        weight: fields.weight.value,
+        remark: fields.remark.value,
+        consent: fields.consent.checked
+      };
+      localStorage.setItem("signup_form_draft", JSON.stringify(payload));
+      successBox.style.display = "block";
+      successBox.textContent = "已暂存到当前设备浏览器，下次打开本页面仍可继续填写。";
+      successBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+
+    function loadDraft(){
+      const raw = localStorage.getItem("signup_form_draft");
+      if (!raw) return;
+      try{
+        const draft = JSON.parse(raw);
+        fields.parentName.value = draft.parentName || "";
+        fields.phone.value = draft.phone || "";
+        fields.email.value = draft.email || "";
+        fields.childName.value = draft.childName || "";
+        fields.gender.value = draft.gender || "";
+        fields.age.value = draft.age || "";
+        fields.height.value = draft.height || "";
+        fields.weight.value = draft.weight || "";
+        fields.remark.value = draft.remark || "";
+        fields.consent.checked = !!draft.consent;
+      }catch(e){}
+    }
+
+    saveDraftBtn.addEventListener("click", saveDraft);
+
+    form.addEventListener("submit", async function(e){
+      e.preventDefault();
+      successBox.style.display = "none";
+
+      if (!validate()) {
+        const firstError = document.querySelector(".error[style*='block']");
+        if (firstError) firstError.scrollIntoView({behavior:"smooth", block:"center"});
+        return;
+      }
+
+      const payload = getPayload();
+
+      if (!API_ENDPOINT) {
+        successBox.style.display = "block";
+        successBox.innerHTML = "提交成功（演示模式）。当前页面已完成前端界面和校验，但尚未连接服务器保存数据。<br>后续只需把脚本中的 <span class='code'>API_ENDPOINT</span> 改成你的后端地址即可正式保存。";
+        localStorage.removeItem("signup_form_draft");
+        successBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+        console.log("Form payload:", payload);
+        return;
+      }
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        localStorage.removeItem("signup_form_draft");
+        successBox.style.display = "block";
+        successBox.textContent = "报名提交成功，我们会尽快与你联系。";
+        form.reset();
+        successBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+      } catch (err) {
+        successBox.style.display = "block";
+        successBox.innerHTML = "提交失败：暂时无法连接服务器。<br>请稍后重试，或联系管理员检查接口地址是否正确。";
+        successBox.scrollIntoView({behavior:"smooth", block:"nearest"});
+      }
+    });
+
+    ["parentName","phone","email","childName","gender","age","height","weight","consent"].forEach((name)=>{
+      const el = fields[name];
+      const evt = el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, ()=> {
+        validate();
+      });
+    });
+
+    loadDraft();
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
